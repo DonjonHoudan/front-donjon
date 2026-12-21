@@ -15,7 +15,7 @@ Site web officiel du Donjon de Houdan, un musée français. Ce dépôt contient 
 
 ## Prérequis
 
-- Node.js 18+
+- Node.js 26.x
 - Une instance Strapi accessible (locale ou distante)
 
 ## Installation
