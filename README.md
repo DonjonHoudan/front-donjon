@@ -4,7 +4,7 @@ Site web officiel du Donjon de Houdan, un musée français. Ce dépôt contient 
 
 ## Stack technique
 
-- **Next.js 15** (App Router, Turbopack)
+- **Next.js 16** (App Router, Turbopack)
 - **TypeScript**
 - **Tailwind CSS** + `clsx` / `tailwind-merge`
 - **Strapi CMS** — source de toutes les données de contenu
