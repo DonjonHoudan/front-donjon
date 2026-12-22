@@ -10,5 +10,6 @@ updates:
     target-branch: "dev"
     open-pull-requests-limit: 10
     ignore:
-      - dependency-name: "*"
+      # Migration vers PrimeReact 11 écartée : on reste en 10.x
+      - dependency-name: "primereact"
         update-types: ["version-update:semver-major"]
