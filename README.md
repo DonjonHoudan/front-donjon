@@ -4,7 +4,7 @@ Site web officiel du Donjon de Houdan, un musée français. Ce dépôt contient 
 
 ## Stack technique
 
-- **Next.js 15** (App Router, Turbopack)
+- **Next.js 16** (App Router, Turbopack)
 - **TypeScript**
 - **Tailwind CSS** + `clsx` / `tailwind-merge`
 - **Strapi CMS** — source de toutes les données de contenu
@@ -102,6 +102,27 @@ Les routes API (`app/api/`) traitent côté serveur les soumissions de formulair
 - Les composants spécifiques à une page se placent dans un sous-dossier `_components/` à côté de la page concernée.
 - L'alias `@/*` pointe vers la racine du projet.
 - La fusion de classes Tailwind se fait via `cn()` (`lib/utils/cn.ts`).
+
+## Workflow Git
+
+### Branches
+
+- `main` : production, ne reçoit que des merges depuis `dev`
+- `dev` : branche d'intégration, point de départ de tout travail
+- branches de travail : créées depuis `dev`, nommées `<type>/<description>` (ex. `feat/agenda`, `fix/formulaire-contact`, `deps/maj`)
+
+### Cycle de livraison
+
+1. Créer une branche de travail depuis `dev` à jour.
+2. Committer en commits atomiques suivant [Conventional Commits](https://www.conventionalcommits.org/fr/) : `<type>(<scope>): <description>`.
+3. Pousser la branche et ouvrir une PR vers `dev`.
+4. Attendre que les checks (déploiement de preview Vercel) soient au vert, puis merger (merge commit) et supprimer la branche.
+5. Ouvrir une PR de `dev` vers `main`, attendre que les checks soient au vert, puis merger.
+6. Nettoyer les branches de travail en local et sur le dépôt distant, puis mettre à jour `dev` et `main` en local.
+
+### Dépendances
+
+Dependabot ouvre chaque lundi à 13h des PR de mise à jour vers `dev`, versions majeures incluses (sauf `primereact`, maintenu en 10.x). Elles suivent le même cycle que les branches de travail.
 
 ## Déploiement
 
